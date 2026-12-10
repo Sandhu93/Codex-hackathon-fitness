@@ -1,128 +1,101 @@
 # ACL Rehab Motion Kit
 
-Guided home physiotherapy after ACL reconstruction, with a record of each session for the physiotherapist and doctor to review.
+**After ACL surgery, a lot of the work happens at home, where the physiotherapist can't see it. This prototype writes down what happened there.**
 
-**Prototype, not for use on patients.**
+> **Prototype, not for use on patients.** The stimulation, the pulse readings and the wearable are all simulated.
 
-![Concept render showing the thigh unit, electrode pads, shin sensor, Stop control and finger clip](hardware/scene/nmes_labelled.png)
+<img src="docs/readme/leg-raise.gif" alt="Animation of a person doing a straight leg raise with the concept unit, electrode pads, shin sensor and finger clip" width="800">
 
-*Wearable concept render. The hackathon app runs with a simulated unit.*
+*Concept animation. The wearable has not been built; the software talks to a simulator.*
 
 ## Why I built it
 
-Within a year, two of my closest friends and a colleague tore their ACLs and had reconstruction surgery. I saw how hard physiotherapy could be at home after surgery. In the first few weeks, even a straight leg lift could be difficult. I wanted to explore how a home session could guide them through the exercises and give their physiotherapist and doctor a shared record of what happened between visits.
+Within a year, two of my closest friends and a colleague tore their ACLs and had reconstruction surgery. I saw how hard physiotherapy could be at home. In the first few weeks, even a straight leg lift could be difficult. I wanted a home session that guides the patient through the exercises and leaves their physiotherapist and doctor an honest record of what happened between visits.
 
-The device concept pairs guided exercises with clinician-prescribed neuromuscular electrical stimulation (NMES). The Aspetar ACL rehabilitation guideline recommends NMES early after surgery to support muscle activation. The prototype demonstrates the home-session and review workflow. Recovery outcomes and electrical safety have yet to be evaluated. [Aspetar ACL rehabilitation guideline](https://www.aspetar.com/en/professionals/aspetar-clinical-guidelines/recommendations-on-rehabilitation-after-aclr)
+The concept pairs guided exercise with clinician-prescribed neuromuscular electrical stimulation (NMES), which the [Aspetar ACL rehabilitation guideline](https://www.aspetar.com/en/professionals/aspetar-clinical-guidelines/recommendations-on-rehabilitation-after-aclr) recommends early after surgery to support muscle activation. Whether this prototype improves recovery has not been tested.
 
-## What the hackathon demo includes
+## Try to break it
 
-| Component | What to look at |
+On Windows, double-click [START-PROTOTYPE.cmd](START-PROTOTYPE.cmd), or open [prototype/index.html](prototype/index.html) in a browser. No install, no server, no network.
+
+1. As the patient, enter your pain, tick **Demo safety check cleared** and start. Then press **Lift pad A**. Both channels stop. Refit the pad and resume: you are back at level 1.
+2. Press **Remove finger clip** mid-session. The session carries on and the unit says **Heart rate not available**.
+3. Switch to **Doctor** and lower channel A's ceiling to 20 mA. Switch to **Physio** and publish the plan unchanged: it is refused until the current fits under the ceiling.
+
+## The session worth reading is the one that stopped
+
+<img src="docs/readme/dashboard-review.png" alt="Dashboard showing a session stopped early, with review flags for pain and the Stop button" width="800">
+
+The sample patient stopped after 3 of 10 squeezes with knee pain. A paper exercise sheet would show a blank. The dashboard shows where they stopped, at what level, and flags it for review. It does not decide what to do about it. The sample data is invented.
+
+Open it with [START-DASHBOARD.cmd](START-DASHBOARD.cmd).
+
+## What the patient sees
+
+<img src="docs/design/android-11-squeeze.png" alt="Phone screen counting down a squeeze, with a large Stop button and a My knee hurts link" width="260">
+
+One instruction, one countdown, a Stop button and **My knee hurts**. The Android mock lays native buttons over screen artwork from Figma, vibrates at the start of each squeeze, and counts tilt cycles with the phone's gravity sensor. [Build instructions](android-mock/README.md)
+
+**Phone to physio:** run a session, tap **Save demo report file**, copy the JSON to a PC, and open it with **Add report** in the dashboard.
+
+## What is real and what is not
+
+| Part | Where it stands |
 | --- | --- |
-| **Android patient app** | Simulated wearable, guided fitting, a vibration cue for each squeeze, an animated leg-lift guide, and an offline JSON session export. [Android source and build instructions](android-mock/README.md) · [Squeeze screen design](docs/design/android-11-squeeze.png) |
-| **Clinician dashboard** | Doctor and physiotherapist views of the same imported session, including completed and interrupted squeezes, patient-reported pain, and sensor gaps. [Dashboard](dashboard-mock/index.html) · [Session review design](docs/design/web-two-channel-session-review.png) |
-| **KiCad electronics** | Two-channel concept schematic and PCB, developed with ChatGPT through the KiCad MCP connection. [Rev 0.2 KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) · [Schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf) · [Board STEP](hardware/rev0.2/nmes_unit.step) · [Gerbers, BOM and placement files](hardware/rev0.2/fab/) |
-| **B enclosure** | Enclosure developed with the FreeCAD MCP workflow. The shared exports include the base, lid, strap slots, Stop cap and light pipe. [Assembly STEP](hardware/enclosure/B_case/case_B_assembly.step) · [Part STEP and STL files and CAD source](hardware/enclosure/B_case/) · [Exploded view](hardware/enclosure/exploded_view.png) |
-| **Blender concept render** | A labelled still and a rendered exercise animation made with Blender through MCP. [Animation](hardware/scene/nmes_exercise.mp4) · [Blender project](hardware/scene/nmes_scene.blend) |
+| Browser simulator and dashboard | Run offline. Their 10 automated tests pass |
+| Android mock | Runs on a phone with a simulated unit. No Bluetooth, controls no stimulator |
+| Heart rate, stimulation | Simulated |
+| Knee angle, HRV | Not measured. Shown as **Not recorded** or unavailable |
+| Circuit board | Designed. Never manufactured, simulated or bench tested |
+| Enclosure | Print files exist. Never printed |
 
-## How a session reaches the care team
+## Hardware concept
 
-```mermaid
-flowchart LR
-    A["Android guided session"] --> B["Export session JSON"]
-    B --> C["Import into local dashboard"]
-    C --> D["Physiotherapist and doctor review"]
-```
+<img src="hardware/enclosure/B_case/exploded_view.png" alt="Exploded view of the unit showing light pipe, Stop cap, lid, band, circuit board, battery, base and screws" width="700">
 
-The phone vibration marks the start of a simulated squeeze. The finger-clip reading is simulated, and the app shows HRV as unavailable because the demo has no beat-to-beat readings. Pain comes from what the patient enters. The phone's gravity sensor supports a tilt demonstration. A wearable with thigh and shin sensors is the concept for measuring knee angle.
+A two-channel board with an ESP32-S3 and a separate safety microcontroller, in a case that straps to the thigh. [Schematic](hardware/rev0.2/nmes_unit_schematic.pdf) · [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) · [Design notes](hardware/rev0.2/DESIGN_NOTES.md) · [Case files](hardware/enclosure/B_case/) · [Full animation](hardware/scene/nmes_exercise.mp4)
 
-## Try it first
+What I would not build as drawn:
 
-On Windows, double-click [START-PROTOTYPE.cmd](START-PROTOTYPE.cmd) for the browser demo, which includes patient, physio and doctor views. Open [START-DASHBOARD.cmd](START-DASHBOARD.cmd) to review sample sessions or import an Android export. Both run offline without a server or npm setup.
+- It makes about 140 V on something strapped to a leg. That needs rethinking before it goes near a person.
+- The Stop button has a cap, but its switch has not been chosen.
+- Most parts still need real part numbers, and nothing has been electrically tested.
 
-## Run the phone-to-dashboard demo
+Use `hardware/rev0.2/`. The schematic files at the top of `hardware/` are an older revision with a wiring fault at the charger input.
 
-1. Install the demo APK on Android 8.0 or newer. To build it from this repository, follow the [Android build instructions](android-mock/README.md#rebuild).
-2. Open **ACL Rehab Mock**, connect the simulated unit, and run a session. The app shows a fitting guide, simulated squeeze cycles, and a leg-lift animation. During the tilt demo it uses the phone's gravity sensor to count tilt cycles.
-3. At **Send to your physio**, tap **Save demo report file** and save it to Downloads. Copy the JSON file to your PC.
-4. Double-click `START-DASHBOARD.cmd` on Windows or open [dashboard-mock/index.html](dashboard-mock/index.html). Select **Add report**, choose the JSON file, then select **Open report**. The dashboard runs offline and requires no server or npm setup.
+## How it was built
 
-| Dashboard view | What it shows |
-| --- | --- |
-| **Physiotherapist** | Session history, completed and interrupted squeezes, strength levels, and patient-reported pain |
-| **Doctor** | Sessions flagged for review with the events that triggered each flag |
-| **Session review** | Timing, reported symptoms, stop and pad-check events, simulated pulse with gaps, and phone tilt cycles |
-| **Print summary** | A one-page session summary for printing or saving as a PDF |
+- **Codex** built the software: Android mock, browser simulator, dashboard, shared schemas, local API and tests. And helped redesign the screens in Figma and write the build brief, and generated the KiCad design, the enclosure (CadQuery) and the Blender renders.
+- **I** chose the problem and the scope, reviewed the work, and made the calls. [Add one call you made that changed the product.]
 
-The dashboard imports only simulated reports. It stores reports in the browser's local storage when available. Example sessions for a patient are hidden once the first Android report for that patient is imported. Identical reimports are skipped. A conflicting file with the same session ID leaves the stored report in place.
+## For developers
 
-Channel current, knee sag, clinical leg lifts, pull-test strength, and HRV display **Not recorded** when no measurement was captured. The phone's tilt count is shown under its own label.
-
-## Run the browser simulator
-
-Double-click `START-PROTOTYPE.cmd` on Windows or open [prototype/index.html](prototype/index.html) in your browser. This route starts without npm, PowerShell, a server, or a network connection.
-
-1. Start in **Patient**. Enter starting pain, clear the demo check, and start the simulated session.
-2. Try **Lift pad A** or **Lift pad B**. Both channels stop. Refit the pad, then choose **Resume at level 1**. Removing the finger clip leaves the session running and marks pulse unavailable.
-3. After the session, enter finishing pain and save. **Physio** shows the completed report, including each recorded level and A/B current. **Doctor** edits the two ceilings. **Physio** publishes a plan with channel labels and separate current tables.
-
-The browser simulator has synthetic output, accelerated timing, demo-role switching, and browser-local storage where available.
-
-## Hardware status
-
-![Exploded B enclosure showing the lid, PCB, battery and base](hardware/enclosure/exploded_view.png)
-
-The B enclosure was designed around the Rev 0.2 PCB. The original Rev 0.1 schematic is in the top-level hardware folder. Physical fit and electrical safety remain unverified. The animation illustrates the optional assisted-lift concept. The phone demo sequences simulated squeezes before the leg lifts. [Rev 0.2 design notes](hardware/rev0.2/DESIGN_NOTES.md)
-
-## Run the dashboard tests
-
-Run from the repository root with Node.js on your PATH.
+<details>
+<summary>Run the local clinic API (Windows, Node.js 24 LTS)</summary>
 
 ```powershell
-node --test .\dashboard-mock\report-model.test.mjs
-```
-
-The dashboard tests cover session totals, missing readings, duplicate and conflicting reports, and gaps in the pulse timeline. The demo has also been checked end to end with a JSON export from an Android phone, including the 360 px dashboard layout and one-page print view.
-
-## Design and implementation notes
-
-| Document | Contents |
-| --- | --- |
-| [Architecture](docs/architecture.md) | App boundaries, permissions, and end-to-end flow |
-| [Data model](docs/data-model.md) | Clinic, plans, consent, reports, and audit history |
-| [Toolchain](docs/toolchain.md) | Proposed versions, sources, and Windows setup |
-| [BLE protocol](docs/ble-protocol.md) | Draft single-unit contract and simulator behavior |
-| [Two-channel unit update](docs/two-channel-unit.md) | Current hardware scope, simulator test profiles, and six review screens |
-| [File formats](docs/file-formats.md) | Draft signed QR, encrypted report, and validation rules |
-| [Screen inventory](docs/design/screen-inventory.md) | Figma references, captured previews, and implementation states |
-| [Acceptance plan](docs/phase-0-acceptance.md) | Phase gates, verification scenarios, and pending decisions |
-| [Phase 0 evidence](docs/phase-0-evidence.md) | Observed command output and design archive status |
-| [Working rules](AGENTS.md) | Scope, permissions, and prototype requirements |
-
-The shared schemas and local clinic API are in `shared/` and `server/`. The [signed plan and encrypted report contract](docs/file-formats.md) describes the clinic integration. The offline phone-to-dashboard demo uses plaintext JSON for simulated sessions. [Phase 1 evidence](docs/phase-1-evidence.md) records the API verification status.
-
-## Run the local API on Windows
-
-Use Node.js 24 LTS with npm. The commands below work in Windows PowerShell and PowerShell 7. If Node is installed off PATH, prepend its directory in each terminal. On the development PC it is `D:\Programs\nodejs`.
-
-```powershell
-$env:Path = 'D:\Programs\nodejs;' + $env:Path
 $env:DEMO_CLINIC_PASSWORD = Read-Host 'Choose a local demo password (12–128 characters)'
 ./scripts/setup-local.ps1 -Seed
 npm start
 ```
 
-Setup installs the dependencies, generates the Prisma client, applies the SQLite migrations, and generates local development keys when `server/.env` is absent. Seeded usernames are `demo-doctor` and `demo-physio`, in clinic `ACL-DEMO`. Use synthetic data only. Keep the generated environment file and SQLite database private.
+Setup installs dependencies, generates the Prisma client, applies the SQLite migrations and creates development keys when `server/.env` is absent. Seeded users are `demo-doctor` and `demo-physio` in clinic `ACL-DEMO`. The API listens at `http://127.0.0.1:4317`. Use synthetic data only.
 
-The API listens at `http://127.0.0.1:4317`. Its OpenAPI JSON is at `/api/v1/openapi.json`. In another PowerShell terminal:
+In a second terminal, `npm run typecheck` and `npm test`.
 
-```powershell
-$env:Path = 'D:\Programs\nodejs;' + $env:Path
-Invoke-RestMethod http://127.0.0.1:4317/api/v1/health
-$env:ACL_SMOKE_USERNAME = 'demo-doctor'
-$env:ACL_SMOKE_PASSWORD = Read-Host 'Local demo password'
-npm run smoke:api
-npm run typecheck
-npm test
-```
+</details>
 
-For a SQLite backup, run `npm run backup -- D:\path\acl-local-backup.db`. Choose a new destination outside version control.
+<details>
+<summary>Design and engineering documents</summary>
+
+- [Architecture](docs/architecture.md)
+- [Data model](docs/data-model.md)
+- [BLE protocol draft](docs/ble-protocol.md)
+- [Two-channel unit](docs/two-channel-unit.md)
+- [Signed plans and encrypted reports](docs/file-formats.md)
+- [Screen inventory](docs/design/screen-inventory.md)
+- [Acceptance plan](docs/phase-0-acceptance.md)
+- [API verification](docs/phase-1-evidence.md)
+- [Toolchain](docs/toolchain.md)
+
+</details>
