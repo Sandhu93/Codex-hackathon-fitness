@@ -1,0 +1,26 @@
+model PatientNote {
+  id          String   @id @default(uuid())
+  clinicId    String
+  patientId   String
+  authorId    String
+  authorName  String
+  text        String
+  createdAt   DateTime @default(now())
+  patient     Patient  @relation(fields: [clinicId, patientId], references: [clinicId, id])
+
+  @@index([clinicId, patientId, createdAt])
+}
+
+model ClinicFlagPolicy {
+  clinicId          String   @id
+  painIncrease      Int
+  highPain          Int
+  noReportDays      Int
+  minPulseRatioBps   Int
+  flagStop          Boolean
+  flagSwelling      Boolean
+  flagSafety        Boolean
+  editedBy          String
+  updatedAt         DateTime @updatedAt
+  clinic            Clinic   @relation(fields: [clinicId], references: [id])
+}

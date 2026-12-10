@@ -1,0 +1,27 @@
+{
+  "name": "@acl-rehab/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "seed": "node --env-file-if-exists=.env src/seed-cli.ts",
+    "backup": "node --env-file-if-exists=.env src/backup.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "test": "node --test test/*.test.ts",
+    "test:policy": "node --test test/policy.test.ts test/migration.test.ts"
+  },
+  "dependencies": {
+    "@acl-rehab/shared": "0.1.0",
+    "@fastify/swagger": "9.7.0",
+    "@prisma/adapter-better-sqlite3": "7.6.0",
+    "@prisma/client": "7.6.0",
+    "fastify": "5.12.8",
+    "hpke-js": "1.8.1",
+    "jose": "6.3.0"
+  },
+  "devDependencies": {
+    "prisma": "7.6.0"
+  }
+}

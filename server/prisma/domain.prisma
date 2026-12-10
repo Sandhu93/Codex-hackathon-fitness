@@ -1,0 +1,98 @@
+model TreatmentPlan {
+  id              String          @id @default(uuid())
+  clinicId        String
+  patientId       String
+  limitRevisionId String
+  version         Int
+  authorUserId    String
+  contentHash     String
+  planJson        String
+  createdAt       DateTime        @default(now())
+  patient         Patient         @relation(fields: [clinicId, patientId], references: [clinicId, id])
+  limitRevision   LimitRevision   @relation(fields: [limitRevisionId], references: [id])
+  signoff         PlanSignoff?
+  review          PlanReview?
+  issuance        PlanIssuance?
+  reports         UploadedReport[]
+
+  @@unique([patientId, version])
+  @@index([clinicId, patientId])
+}
+
+model PlanSignoff {
+  id          String        @id @default(uuid())
+  planId      String        @unique
+  doctorId    String
+  version     Int
+  contentHash String
+  createdAt   DateTime      @default(now())
+  plan        TreatmentPlan @relation(fields: [planId], references: [id])
+}
+
+model PlanReview {
+  id        String        @id @default(uuid())
+  planId    String        @unique
+  doctorId  String
+  createdAt DateTime      @default(now())
+  plan      TreatmentPlan @relation(fields: [planId], references: [id])
+}
+
+model PlanIssuance {
+  id              String        @id @default(uuid())
+  planId          String        @unique
+  issuerUserId     String
+  signingKeyId    String
+  recipientKeyId  String
+  token           String
+  issuedAt        DateTime
+  expiresAt       DateTime
+  liftsGraceUntil DateTime
+  plan            TreatmentPlan @relation(fields: [planId], references: [id])
+}
+
+model PatientInstall {
+  id         String           @id @default(uuid())
+  clinicId   String
+  patientId  String
+  installId  String
+  firstSeen  DateTime         @default(now())
+  flaggedAt  DateTime?
+  patient    Patient          @relation(fields: [clinicId, patientId], references: [clinicId, id])
+  reports    UploadedReport[]
+
+  @@unique([patientId, installId])
+  @@index([clinicId, patientId])
+}
+
+model UploadedReport {
+  id             String          @id @default(uuid())
+  clinicId       String
+  patientId      String
+  planId         String
+  patientInstallId String
+  sessionId      String
+  contentHash    String
+  reportJson     String
+  simulated      Boolean
+  uploaderUserId String
+  receivedAt     DateTime        @default(now())
+  patient        Patient         @relation(fields: [clinicId, patientId], references: [clinicId, id])
+  plan           TreatmentPlan   @relation(fields: [planId], references: [id])
+  patientInstall PatientInstall  @relation(fields: [patientInstallId], references: [id])
+  conflicts      ReportConflict[]
+
+  @@unique([clinicId, sessionId])
+  @@index([clinicId, patientId, receivedAt])
+}
+
+model ReportConflict {
+  id             String         @id @default(uuid())
+  reportId       String
+  contentHash    String
+  candidateJson  String
+  uploaderUserId String
+  createdAt      DateTime       @default(now())
+  report         UploadedReport @relation(fields: [reportId], references: [id])
+
+  @@unique([reportId, contentHash])
+}

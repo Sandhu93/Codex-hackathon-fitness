@@ -1,0 +1,23 @@
+{
+  "name": "acl-rehab-software",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.21.0 <25", "npm": ">=11 <12" },
+  "workspaces": ["shared", "server"],
+  "scripts": {
+    "setup": "npm run generate --workspace @acl-rehab/server && npm run db:migrate --workspace @acl-rehab/server",
+    "seed": "npm run seed --workspace @acl-rehab/server",
+    "start": "npm run start --workspace @acl-rehab/server",
+    "smoke:api": "node scripts/smoke-api.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/development-keys.test.mjs && npm run test --workspaces --if-present",
+    "test:offline": "node --test scripts/development-keys.test.mjs shared/test/schemas.test.ts server/test/policy.test.ts server/test/migration.test.ts server/test/review-policy.test.ts server/test/domain-policy.test.ts",
+    "keys:dev": "node scripts/development-keys.mjs",
+    "backup": "npm run backup --workspace @acl-rehab/server --"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3"
+  }
+}

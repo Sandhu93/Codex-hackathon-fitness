@@ -1,0 +1,135 @@
+model Clinic {
+  id                 String       @id @default(uuid())
+  code               String       @unique
+  name               String
+  planValidityDays   Int          @default(14)
+  staleLiftsDays     Int          @default(14)
+  createdAt          DateTime     @default(now())
+  memberships        Membership[]
+  patients           Patient[]
+  authSessions       AuthSession[]
+  flagPolicy         ClinicFlagPolicy?
+}
+
+model User {
+  id          String       @id @default(uuid())
+  username    String       @unique
+  displayName String
+  passwordHash String
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+}
+
+model Membership {
+  clinicId    String
+  userId      String
+  doctor      Boolean      @default(false)
+  physio      Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  clinic      Clinic       @relation(fields: [clinicId], references: [id])
+  user        User         @relation(fields: [userId], references: [id])
+  assignments Assignment[]
+  sessions    AuthSession[]
+
+  @@id([clinicId, userId])
+}
+
+model Patient {
+  id             String          @id @default(uuid())
+  clinicId       String
+  code           String
+  createdAt      DateTime        @default(now())
+  clinic         Clinic          @relation(fields: [clinicId], references: [id])
+  assignments    Assignment[]
+  consent        ConsentRecord[]
+  limitRevisions LimitRevision[]
+  treatmentPlans TreatmentPlan[]
+  uploadedReports UploadedReport[]
+  installs        PatientInstall[]
+  reviewNotes     PatientNote[]
+
+  @@unique([clinicId, code])
+  @@unique([clinicId, id])
+}
+
+model Assignment {
+  clinicId    String
+  patientId   String
+  userId      String
+  createdAt   DateTime   @default(now())
+  patient     Patient    @relation(fields: [clinicId, patientId], references: [clinicId, id])
+  membership  Membership @relation(fields: [clinicId, userId], references: [clinicId, userId])
+
+  @@id([clinicId, patientId, userId])
+  @@index([clinicId, userId])
+}
+
+model AuthSession {
+  tokenHash  String     @id
+  clinicId   String
+  userId     String
+  createdAt  DateTime   @default(now())
+  expiresAt  DateTime
+  clinic     Clinic     @relation(fields: [clinicId], references: [id])
+  membership Membership @relation(fields: [clinicId, userId], references: [clinicId, userId])
+
+  @@index([expiresAt])
+  @@index([clinicId, userId])
+}
+
+model ConsentRecord {
+  id                String    @id @default(uuid())
+  clinicId          String
+  patientId         String
+  recordedByUserId  String
+  giver             String
+  ageBand           String
+  noticeVersion     String
+  language          String
+  consentedAt       DateTime
+  method            String
+  createdAt         DateTime  @default(now())
+  withdrawnAt       DateTime?
+  withdrawnByUserId String?
+  patient           Patient   @relation(fields: [clinicId, patientId], references: [clinicId, id])
+
+  @@index([patientId, withdrawnAt])
+}
+
+model LimitRevision {
+  id                     String   @id @default(uuid())
+  clinicId               String
+  patientId              String
+  revision               Int
+  authorUserId           String
+  stimulationAllowed     Boolean
+  kneeBendDegrees        Float
+  legLiftsAllowed        Boolean
+  pullTestAllowed        Boolean
+  pulseDuringLiftsAllowed Boolean
+  topLevel               Int
+  maxCurrentChannelAUa   Int
+  maxCurrentChannelBUa   Int
+  instructions           String?
+  tightened              Boolean  @default(false)
+  createdAt              DateTime @default(now())
+  patient                Patient  @relation(fields: [clinicId, patientId], references: [clinicId, id])
+  treatmentPlans         TreatmentPlan[]
+
+  @@unique([patientId, revision])
+  @@index([clinicId, patientId])
+}
+
+model AuditEvent {
+  id          String    @id @default(uuid())
+  clinicId    String
+  patientId   String?
+  actorUserId String
+  actorRole   String
+  action      String
+  subjectId   String
+  detailJson  String?
+  createdAt   DateTime  @default(now())
+
+  @@index([clinicId, patientId, createdAt])
+}

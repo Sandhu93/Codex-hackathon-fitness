@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACL Rehab · Local simulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="simulator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>ACL Rehab<small>Local simulator</small></span></div>
+    <nav class="role-nav" aria-label="Demo role">
+      <button data-role="patient" aria-pressed="true">Patient</button>
+      <button data-role="physio" aria-pressed="false">Physio</button>
+      <button data-role="doctor" aria-pressed="false">Doctor</button>
+    </nav>
+  </header>
+  <main id="screen" class="page"></main>
+  <footer class="foot">Prototype, not for use on patients. All readings are simulated.</footer>
+</body>
+</html>
