@@ -1,0 +1,26 @@
+# Local secrets and databases
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+/secrets/
+/server/generated/
+/server/data/
+*.aclr
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Generated tooling output
+node_modules/
+dist/
+coverage/
+.gradle/
+.idea/
+local.properties
+**/build/
+*.iml
