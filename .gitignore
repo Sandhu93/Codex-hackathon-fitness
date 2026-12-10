@@ -24,3 +24,12 @@ coverage/
 local.properties
 **/build/
 *.iml
+
+# Local CAD state and backups. Keep design sources and exports for review.
+/hardware/.history/
+/hardware/**/*.kicad_prl
+/hardware/**/~*.lck
+/hardware/**/fp-info-cache
+/hardware/**/*-backups/
+/hardware/**/*.blend[0-9]*
+/hardware/**/__pycache__/

@@ -1,0 +1,7 @@
+(footprint "Battery_103450_Mechanical" (version 20221018) (generator pcbnew) (layer "F.Cu")
+  (attr exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**" (at 0 -19) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "Battery_103450_Mechanical" (at 0 19) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -26 -18) (end 26 18) (stroke (width 0.1) (type solid)) (fill none) (layer "B.Fab"))
+  (model "${KIPRJMOD}/3d/battery_103450.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)

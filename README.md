@@ -32,6 +32,16 @@ Double-click `START-PROTOTYPE.cmd` on Windows or open [prototype/index.html](pro
 
 The browser simulator has synthetic output, accelerated timing, demo-role switching, and browser-local storage where available.
 
+## Review the hardware prototype
+
+| Area | Files for evaluation |
+| --- | --- |
+| Rev 0.2 electronics | [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro), [schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf), [assembled board STEP](hardware/rev0.2/nmes_unit.step), [design notes](hardware/rev0.2/DESIGN_NOTES.md), [Gerbers, BOM and placement files](hardware/rev0.2/fab/) |
+| B enclosure | [Exploded view](hardware/enclosure/exploded_view.png), [assembly STEP](hardware/enclosure/B_case/case_B_assembly.step), [part models, printable STLs and CAD source](hardware/enclosure/B_case/) |
+| Concept demo | [Labelled render](hardware/scene/nmes_labelled.png), [exercise animation](hardware/scene/nmes_exercise.mp4), [Blender scene](hardware/scene/nmes_scene.blend) |
+
+The schematic at the top of `hardware/` is Rev 0.1. The enclosure was designed around the Rev 0.2 board model. Physical fit and electrical safety are unverified.
+
 ## Run the dashboard tests
 
 Run from the repository root with Node.js on your PATH.
