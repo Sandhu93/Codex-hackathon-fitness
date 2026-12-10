@@ -4,9 +4,11 @@
 
 > **Prototype, not for use on patients.** The stimulation, the pulse readings and the wearable are all simulated.
 
-<img src="docs/readme/leg-raise.gif" alt="Animation of a person doing a straight leg raise with the concept unit, electrode pads, shin sensor and finger clip" width="800">
+<a href="hardware/scene/nmes_exercise.mp4"><img src="hardware/scene/nmes_labelled.png" alt="Wearable concept with the therapy unit, electrode pads, shin sensor, stop button and finger clip labelled" width="800"></a>
 
-*Concept animation. The wearable has not been built; the software talks to a simulator.*
+*Wearable concept render. The wearable has not been built; the software talks to a simulator.*
+
+[Watch the full Blender exercise video (MP4)](hardware/scene/nmes_exercise.mp4)
 
 ## Why I built it
 
@@ -24,7 +26,9 @@ On Windows, double-click [START-PROTOTYPE.cmd](START-PROTOTYPE.cmd), or open [pr
 
 ## The session worth reading is the one that stopped
 
-<img src="docs/readme/dashboard-review.png" alt="Dashboard showing a session stopped early, with review flags for pain and the Stop button" width="800">
+<img src="docs/readme/phone-and-dashboard.jpg" alt="Android phone showing the patient plan beside a laptop showing the clinician’s session review" width="800">
+
+*The Android demo on a phone alongside the clinician dashboard with a simulated session.*
 
 The sample patient stopped after 3 of 10 squeezes with knee pain. A paper exercise sheet would show a blank. The dashboard shows where they stopped, at what level, and flags it for review. It does not decide what to do about it. The sample data is invented.
 
@@ -37,6 +41,19 @@ Open it with [START-DASHBOARD.cmd](START-DASHBOARD.cmd).
 One instruction, one countdown, a Stop button and **My knee hurts**. The Android mock lays native buttons over screen artwork from Figma, vibrates at the start of each squeeze, and counts tilt cycles with the phone's gravity sensor. [Build instructions](android-mock/README.md)
 
 **Phone to physio:** run a session, tap **Save demo report file**, copy the JSON to a PC, and open it with **Add report** in the dashboard.
+
+## Prototype architecture
+
+```mermaid
+flowchart LR
+  Wearable["Simulated wearable"] --> Phone["Android patient app"]
+  Phone --> Report["Session JSON export"]
+  Report --> Dashboard["Offline clinician dashboard"]
+  Dashboard --> Physio["Physiotherapist view"]
+  Dashboard --> Doctor["Doctor view"]
+```
+
+The Android app exports a local report that the clinician imports into the dashboard. The browser simulator is a separate, self-contained demo. The local clinic API can be run separately. [Architecture and implementation notes](docs/architecture.md)
 
 ## What is real and what is not
 
