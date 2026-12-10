@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ACL Rehab · Clinic dashboard mock</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="report-workspace.css">
+  <script defer src="report-model.js"></script>
+  <script defer src="report-fixtures.js"></script>
+  <script defer src="report-workspace.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <main id="main">
+    <h1 id="heading" class="sr-only" hidden>Clinic dashboard</h1>
+    <section id="review-workspace" hidden></section>
+    <div id="frame" class="frame">
+      <img id="design" alt="">
+      <div id="controls"></div>
+    </div>
+  </main>
+  <footer>Prototype, not for use on patients. Reports contain simulated session data.</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form" method="dialog">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" formnovalidate id="cancel">Close</button>
+        <button class="primary" type="submit" value="save" id="save" hidden>Save</button>
+      </div>
+    </form>
+  </dialog>
+  <input id="report-files" type="file" accept=".json,application/json" multiple hidden>
+  <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

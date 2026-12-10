@@ -1,8 +1,28 @@
 # ACL Rehab Software
 
+An offline demo of a home ACL rehab session and clinician review. The Android app records a simulated session and exports a JSON file that the local dashboard can open.
+
 **Prototype, not for use on patients.**
 
-## Run the quick demo
+## Run the phone-to-dashboard demo
+
+1. Install the demo APK on Android 8.0 or newer. To build it from this repository, follow the [Android build instructions](android-mock/README.md#rebuild).
+2. Open **ACL Rehab Mock**, connect the simulated unit, and run a session. The app shows a fitting guide, simulated squeeze cycles, and a leg-lift animation. During the tilt demo it uses the phone's gravity sensor to count tilt cycles.
+3. At **Send to your physio**, tap **Save demo report file** and save it to Downloads. Copy the JSON file to your PC.
+4. Double-click `START-DASHBOARD.cmd` on Windows or open [dashboard-mock/index.html](dashboard-mock/index.html). Select **Add report**, choose the JSON file, then select **Open report**. The dashboard runs offline and requires no server or npm setup.
+
+| Dashboard view | What it shows |
+| --- | --- |
+| **Physiotherapist** | Session history, completed and interrupted squeezes, strength levels, and patient-reported pain |
+| **Doctor** | Sessions flagged for review with the events that triggered each flag |
+| **Session review** | Timing, reported symptoms, stop and pad-check events, simulated pulse with gaps, and phone tilt cycles |
+| **Print summary** | A one-page session summary for printing or saving as a PDF |
+
+The dashboard imports only simulated reports. It stores reports in the browser's local storage when available. Example sessions for a patient are hidden once the first Android report for that patient is imported. Identical reimports are skipped. A conflicting file with the same session ID leaves the stored report in place.
+
+Channel current, knee sag, clinical leg lifts, pull-test strength, and HRV display **Not recorded** when no measurement was captured. The phone's tilt count is shown under its own label.
+
+## Run the browser simulator
 
 Double-click `START-PROTOTYPE.cmd` on Windows or open [prototype/index.html](prototype/index.html) in your browser. This route starts without npm, PowerShell, a server, or a network connection.
 
@@ -10,11 +30,19 @@ Double-click `START-PROTOTYPE.cmd` on Windows or open [prototype/index.html](pro
 2. Try **Lift pad A** or **Lift pad B**. Both channels stop. Refit the pad, then choose **Resume at level 1**. Removing the finger clip leaves the session running and marks pulse unavailable.
 3. After the session, enter finishing pain and save. **Physio** shows the completed report, including each recorded level and A/B current. **Doctor** edits the two ceilings. **Physio** publishes a plan with channel labels and separate current tables.
 
-This is a standalone browser demo with synthetic output, accelerated timing, demo-role switching, and browser-local storage where available. Native Android and clinician-server integration remain separate. The quick demo leaves encrypted transfers and authenticated clinic access for the later integration path.
+The browser simulator has synthetic output, accelerated timing, demo-role switching, and browser-local storage where available.
 
-This repository plans an offline Android app, a responsive clinic web app, a local clinic server, and a simulated wearable. The phone imports a signed plan by QR and shares an encrypted report which a clinician uploads to the web app. The simulator generates labelled synthetic readings and activity events.
+## Run the dashboard tests
 
-## Phase 0 review
+Run from the repository root with Node.js on your PATH.
+
+```powershell
+node --test .\dashboard-mock\report-model.test.mjs
+```
+
+The dashboard tests cover session totals, missing readings, duplicate and conflicting reports, and gaps in the pulse timeline. The demo has also been checked end to end with a JSON export from an Android phone, including the 360 px dashboard layout and one-page print view.
+
+## Design and implementation notes
 
 | Document | Contents |
 | --- | --- |
@@ -29,9 +57,7 @@ This repository plans an offline Android app, a responsive clinic web app, a loc
 | [Phase 0 evidence](docs/phase-0-evidence.md) | Observed command output and design archive status |
 | [Working rules](AGENTS.md) | Scope, permissions, and prototype requirements |
 
-The workspace implements the Phase 1 shared schemas and local API in `shared/` and `server/`. The Android app, web app, and simulator runtime are later phases. Run the Windows setup with package-registry access.
-
-[Phase 1 evidence](docs/phase-1-evidence.md) records the checks that passed and the live API checks still pending.
+The shared schemas and local clinic API are in `shared/` and `server/`. The [signed plan and encrypted report contract](docs/file-formats.md) describes the clinic integration. The offline phone-to-dashboard demo uses plaintext JSON for simulated sessions. [Phase 1 evidence](docs/phase-1-evidence.md) records the API verification status.
 
 ## Run the local API on Windows
 
