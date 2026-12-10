@@ -1,8 +1,43 @@
-# ACL Rehab Software
+# ACL Rehab Motion Kit
 
-An offline demo of a home ACL rehab session and clinician review. The Android app records a simulated session and exports a JSON file that the local dashboard can open.
+Guided home physiotherapy after ACL reconstruction, with a record of each session for the physiotherapist and doctor to review.
 
 **Prototype, not for use on patients.**
+
+![Concept render showing the thigh unit, electrode pads, shin sensor, Stop control and finger clip](hardware/scene/nmes_labelled.png)
+
+*Wearable concept render. The hackathon app runs with a simulated unit.*
+
+## Why I built it
+
+Within a year, two of my closest friends and a colleague tore their ACLs and had reconstruction surgery. I saw how hard physiotherapy could be at home after surgery. In the first few weeks, even a straight leg lift could be difficult. I wanted to explore how a home session could guide them through the exercises and give their physiotherapist and doctor a shared record of what happened between visits.
+
+The device concept pairs guided exercises with clinician-prescribed neuromuscular electrical stimulation (NMES). The Aspetar ACL rehabilitation guideline recommends NMES early after surgery to support muscle activation. The prototype demonstrates the home-session and review workflow. Recovery outcomes and electrical safety have yet to be evaluated. [Aspetar ACL rehabilitation guideline](https://www.aspetar.com/en/professionals/aspetar-clinical-guidelines/recommendations-on-rehabilitation-after-aclr)
+
+## What the hackathon demo includes
+
+| Component | What to look at |
+| --- | --- |
+| **Android patient app** | Simulated wearable, guided fitting, a vibration cue for each squeeze, an animated leg-lift guide, and an offline JSON session export. [Android source and build instructions](android-mock/README.md) · [Squeeze screen design](docs/design/android-11-squeeze.png) |
+| **Clinician dashboard** | Doctor and physiotherapist views of the same imported session, including completed and interrupted squeezes, patient-reported pain, and sensor gaps. [Dashboard](dashboard-mock/index.html) · [Session review design](docs/design/web-two-channel-session-review.png) |
+| **KiCad electronics** | Two-channel concept schematic and PCB, developed with ChatGPT through the KiCad MCP connection. [Rev 0.2 KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) · [Schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf) · [Board STEP](hardware/rev0.2/nmes_unit.step) · [Gerbers, BOM and placement files](hardware/rev0.2/fab/) |
+| **B enclosure** | Enclosure developed with the FreeCAD MCP workflow. The shared exports include the base, lid, strap slots, Stop cap and light pipe. [Assembly STEP](hardware/enclosure/B_case/case_B_assembly.step) · [Part STEP and STL files and CAD source](hardware/enclosure/B_case/) · [Exploded view](hardware/enclosure/exploded_view.png) |
+| **Blender concept render** | A labelled still and a rendered exercise animation made with Blender through MCP. [Animation](hardware/scene/nmes_exercise.mp4) · [Blender project](hardware/scene/nmes_scene.blend) |
+
+## How a session reaches the care team
+
+```mermaid
+flowchart LR
+    A["Android guided session"] --> B["Export session JSON"]
+    B --> C["Import into local dashboard"]
+    C --> D["Physiotherapist and doctor review"]
+```
+
+The phone vibration marks the start of a simulated squeeze. The finger-clip reading is simulated, and the app shows HRV as unavailable because the demo has no beat-to-beat readings. Pain comes from what the patient enters. The phone's gravity sensor supports a tilt demonstration. A wearable with thigh and shin sensors is the concept for measuring knee angle.
+
+## Try it first
+
+On Windows, double-click [START-PROTOTYPE.cmd](START-PROTOTYPE.cmd) for the browser demo, which includes patient, physio and doctor views. Open [START-DASHBOARD.cmd](START-DASHBOARD.cmd) to review sample sessions or import an Android export. Both run offline without a server or npm setup.
 
 ## Run the phone-to-dashboard demo
 
@@ -32,15 +67,11 @@ Double-click `START-PROTOTYPE.cmd` on Windows or open [prototype/index.html](pro
 
 The browser simulator has synthetic output, accelerated timing, demo-role switching, and browser-local storage where available.
 
-## Review the hardware prototype
+## Hardware status
 
-| Area | Files for evaluation |
-| --- | --- |
-| Rev 0.2 electronics | [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro), [schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf), [assembled board STEP](hardware/rev0.2/nmes_unit.step), [design notes](hardware/rev0.2/DESIGN_NOTES.md), [Gerbers, BOM and placement files](hardware/rev0.2/fab/) |
-| B enclosure | [Exploded view](hardware/enclosure/exploded_view.png), [assembly STEP](hardware/enclosure/B_case/case_B_assembly.step), [part models, printable STLs and CAD source](hardware/enclosure/B_case/) |
-| Concept demo | [Labelled render](hardware/scene/nmes_labelled.png), [exercise animation](hardware/scene/nmes_exercise.mp4), [Blender scene](hardware/scene/nmes_scene.blend) |
+![Exploded B enclosure showing the lid, PCB, battery and base](hardware/enclosure/exploded_view.png)
 
-The schematic at the top of `hardware/` is Rev 0.1. The enclosure was designed around the Rev 0.2 board model. Physical fit and electrical safety are unverified.
+The B enclosure was designed around the Rev 0.2 PCB. The original Rev 0.1 schematic is in the top-level hardware folder. Physical fit and electrical safety remain unverified. The animation illustrates the optional assisted-lift concept. The phone demo sequences simulated squeezes before the leg lifts. [Rev 0.2 design notes](hardware/rev0.2/DESIGN_NOTES.md)
 
 ## Run the dashboard tests
 
