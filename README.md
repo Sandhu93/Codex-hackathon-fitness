@@ -70,7 +70,19 @@ The Android app exports a local report that the clinician imports into the dashb
 
 <img src="hardware/enclosure/B_case/exploded_view.png" alt="Exploded view of the unit showing light pipe, Stop cap, lid, band, circuit board, battery, base and screws" width="700">
 
-A two-channel board with an ESP32-S3 and a separate safety microcontroller, in a case that straps to the thigh. [Schematic](hardware/rev0.2/nmes_unit_schematic.pdf) · [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) · [Design notes](hardware/rev0.2/DESIGN_NOTES.md) · [Case files](hardware/enclosure/B_case/) · [Full animation](hardware/scene/nmes_exercise.mp4)
+A two-channel board with an ESP32-S3 and a separate safety microcontroller, in a case that straps to the thigh.
+
+### KiCad Rev 0.2
+
+| Design file | Open or download |
+| --- | --- |
+| Schematic | [Schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf) · [KiCad schematic source](hardware/rev0.2/nmes_unit.kicad_sch) |
+| PCB layout | [KiCad PCB source](hardware/rev0.2/nmes_unit.kicad_pcb) · [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) |
+| 3D model | [Assembled PCB STEP](hardware/rev0.2/nmes_unit.step) · [Enclosure assembly STEP](hardware/enclosure/B_case/case_B_assembly.step) |
+
+<img src="hardware/rev0.2/board_3d.png" alt="KiCad 3D render of the Rev 0.2 circuit board" width="700">
+
+[Design notes](hardware/rev0.2/DESIGN_NOTES.md) · [Case files](hardware/enclosure/B_case/) · [Full animation](hardware/scene/nmes_exercise.mp4)
 
 What I would not build as drawn:
 
