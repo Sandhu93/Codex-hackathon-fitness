@@ -42,6 +42,38 @@ One instruction, one countdown, a Stop button and **My knee hurts**. The Android
 
 **Phone to physio:** run a session, tap **Save demo report file**, copy the JSON to a PC, and open it with **Add report** in the dashboard.
 
+## Wearable and PCB design
+
+A two-channel board with an ESP32-S3 and a separate safety microcontroller, in a case that straps to the thigh.
+
+### KiCad Rev 0.2
+
+<img src="hardware/rev0.2/pcb_layout.png" alt="KiCad board layout showing the Rev 0.2 PCB routing, component footprints and antenna keep-out zone" width="700">
+
+<img src="hardware/rev0.2/board_3d.png" alt="KiCad 3D render of the Rev 0.2 circuit board" width="700">
+
+| Design file | Open or download |
+| --- | --- |
+| Schematic | [Schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf) · [KiCad schematic source](hardware/rev0.2/nmes_unit.kicad_sch) |
+| PCB layout | [KiCad PCB source](hardware/rev0.2/nmes_unit.kicad_pcb) · [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) |
+| 3D model | [Assembled PCB STEP](hardware/rev0.2/nmes_unit.step) · [Enclosure assembly STEP](hardware/enclosure/B_case/case_B_assembly.step) |
+
+<img src="hardware/scene/nmes_labelled.png" alt="Wearable concept with the therapy unit, electrode pads, shin sensor, stop button and finger clip labelled" width="800">
+
+<img src="hardware/enclosure/B_case/exploded_view.png" alt="Exploded view of the unit showing light pipe, Stop cap, lid, band, circuit board, battery, base and screws" width="700">
+
+[Design notes](hardware/rev0.2/DESIGN_NOTES.md) · [Case files](hardware/enclosure/B_case/) · [Full animation](hardware/scene/nmes_exercise.mp4)
+
+### Hardware design status
+
+The Rev 0.2 board exists as a KiCad design. It has yet to be manufactured or bench-tested.
+
+- The proposed high-voltage stage needs electrical safety review and bench validation.
+- The enclosure includes a Stop button cap. The switch and its mounting still need to be selected.
+- Most components still need final manufacturer part numbers.
+
+Use [Rev 0.2](hardware/rev0.2/) for review. The older schematic at the top of `hardware/` has a known charger-input wiring fault.
+
 ## Prototype architecture
 
 ```mermaid
@@ -65,38 +97,6 @@ The Android app exports a local report that the clinician imports into the dashb
 | Knee angle, HRV | Not measured. Shown as **Not recorded** or unavailable |
 | Circuit board | Designed. Never manufactured, simulated or bench tested |
 | Enclosure | Print files exist. Never printed |
-
-## Hardware concept
-
-<img src="hardware/scene/nmes_labelled.png" alt="Wearable concept with the therapy unit, electrode pads, shin sensor, stop button and finger clip labelled" width="800">
-
-<img src="hardware/enclosure/B_case/exploded_view.png" alt="Exploded view of the unit showing light pipe, Stop cap, lid, band, circuit board, battery, base and screws" width="700">
-
-A two-channel board with an ESP32-S3 and a separate safety microcontroller, in a case that straps to the thigh.
-
-### KiCad Rev 0.2
-
-| Design file | Open or download |
-| --- | --- |
-| Schematic | [Schematic PDF](hardware/rev0.2/nmes_unit_schematic.pdf) · [KiCad schematic source](hardware/rev0.2/nmes_unit.kicad_sch) |
-| PCB layout | [KiCad PCB source](hardware/rev0.2/nmes_unit.kicad_pcb) · [KiCad project](hardware/rev0.2/nmes_unit.kicad_pro) |
-| 3D model | [Assembled PCB STEP](hardware/rev0.2/nmes_unit.step) · [Enclosure assembly STEP](hardware/enclosure/B_case/case_B_assembly.step) |
-
-<img src="hardware/rev0.2/pcb_layout.png" alt="KiCad board layout showing the Rev 0.2 PCB routing, component footprints and antenna keep-out zone" width="700">
-
-<img src="hardware/rev0.2/board_3d.png" alt="KiCad 3D render of the Rev 0.2 circuit board" width="700">
-
-[Design notes](hardware/rev0.2/DESIGN_NOTES.md) · [Case files](hardware/enclosure/B_case/) · [Full animation](hardware/scene/nmes_exercise.mp4)
-
-### Hardware design status
-
-The Rev 0.2 board exists as a KiCad design. It has yet to be manufactured or bench-tested.
-
-- The proposed high-voltage stage needs electrical safety review and bench validation.
-- The enclosure includes a Stop button cap. The switch and its mounting still need to be selected.
-- Most components still need final manufacturer part numbers.
-
-Use [Rev 0.2](hardware/rev0.2/) for review. The older schematic at the top of `hardware/` has a known charger-input wiring fault.
 
 ## How it was built
 
