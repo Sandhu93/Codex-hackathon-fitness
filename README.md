@@ -4,9 +4,9 @@
 
 > **Prototype, not for use on patients.** The stimulation, the pulse readings and the wearable are all simulated.
 
-<a href="hardware/scene/nmes_exercise.mp4"><img src="hardware/scene/nmes_labelled.png" alt="Wearable concept with the therapy unit, electrode pads, shin sensor, stop button and finger clip labelled" width="800"></a>
+https://github.com/user-attachments/assets/850078e7-c3be-408d-819c-66591f7ed586
 
-*Wearable concept render. The wearable has not been built; the software talks to a simulator.*
+*Blender concept animation showing the straight-leg raise. The wearable is simulated in the software demo.*
 
 [Watch the full Blender exercise video (MP4)](hardware/scene/nmes_exercise.mp4)
 
@@ -67,6 +67,8 @@ The Android app exports a local report that the clinician imports into the dashb
 | Enclosure | Print files exist. Never printed |
 
 ## Hardware concept
+
+<img src="hardware/scene/nmes_labelled.png" alt="Wearable concept with the therapy unit, electrode pads, shin sensor, stop button and finger clip labelled" width="800">
 
 <img src="hardware/enclosure/B_case/exploded_view.png" alt="Exploded view of the unit showing light pipe, Stop cap, lid, band, circuit board, battery, base and screws" width="700">
 
