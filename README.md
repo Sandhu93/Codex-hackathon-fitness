@@ -1,10 +1,8 @@
 # ACL Rehab Motion Kit
 
-## ACL Rehab Motion Kit is a sports rehabilitation prototype. It guides patients through home exercises after ACL surgery and shows their physiotherapist what happened, including when they had to stop.
+**A sports rehabilitation prototype that guides home exercises after ACL surgery and gives physiotherapists a record of each session, including when and why a patient stopped.**
 
-**After ACL surgery, a lot of the work happens at home, where the physiotherapist can't see it. This prototype writes down what happened there.**
-
-> **Prototype, not for use on patients.** The stimulation, the pulse readings and the wearable are all simulated.
+> **Prototype, not for use on patients.** The stimulation, pulse readings, and wearable are simulated.
 
 https://github.com/user-attachments/assets/850078e7-c3be-408d-819c-66591f7ed586
 
