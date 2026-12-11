@@ -88,18 +88,20 @@ A two-channel board with an ESP32-S3 and a separate safety microcontroller, in a
 
 [Design notes](hardware/rev0.2/DESIGN_NOTES.md) · [Case files](hardware/enclosure/B_case/) · [Full animation](hardware/scene/nmes_exercise.mp4)
 
-What I would not build as drawn:
+### Hardware design status
 
-- It makes about 140 V on something strapped to a leg. That needs rethinking before it goes near a person.
-- The Stop button has a cap, but its switch has not been chosen.
-- Most parts still need real part numbers, and nothing has been electrically tested.
+The Rev 0.2 board exists as a KiCad design. It has yet to be manufactured or bench-tested.
 
-Use `hardware/rev0.2/`. The schematic files at the top of `hardware/` are an older revision with a wiring fault at the charger input.
+- The proposed high-voltage stage needs electrical safety review and bench validation.
+- The enclosure includes a Stop button cap. The switch and its mounting still need to be selected.
+- Most components still need final manufacturer part numbers.
+
+Use [Rev 0.2](hardware/rev0.2/) for review. The older schematic at the top of `hardware/` has a known charger-input wiring fault.
 
 ## How it was built
 
-- **Codex** built the software: Android mock, browser simulator, dashboard, shared schemas, local API and tests. And helped redesign the screens in Figma and write the build brief, and generated the KiCad design, the enclosure (CadQuery) and the Blender renders.
-- **I** chose the problem and the scope, reviewed the work, and made the calls. [Add one call you made that changed the product.]
+- **I** chose the problem and prototype scope, reviewed the designs, and shaped the demo around what the care team needs to see. The demo shows a session that stopped early, so the physiotherapist can review the completed reps, the stop event, and the pain the patient reported.
+- **Codex** implemented the Android mock, browser simulator, clinician dashboard, shared schemas, local API, and tests. It also helped draft the build brief, redesign the Figma screens, and produce the KiCad design, CadQuery enclosure, and Blender renders.
 
 ## For developers
 
